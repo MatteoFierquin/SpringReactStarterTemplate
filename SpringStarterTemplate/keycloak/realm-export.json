@@ -1,0 +1,57 @@
+{
+  "realm": "mon-projet",
+  "enabled": true,
+  "registrationAllowed": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "clients": [
+    {
+      "clientId": "gateway-client-web",
+      "name": "Gateway Web Client",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "secret-web",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "implicitFlowEnabled": false,
+      "redirectUris": [
+        "http://localhost:8000/login/oauth2/code/keycloak-web",
+        "http://localhost:3000/auth/callback",
+        "http://gateway:8000/login/oauth2/code/keycloak-web"
+      ],
+      "webOrigins": [
+        "http://localhost:8000",
+        "http://localhost:3000",
+        "http://gateway:8000"
+      ]
+    },
+    {
+      "clientId": "gateway-client-mobile",
+      "name": "Gateway Mobile Client",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["myapp://callback"],
+      "webOrigins": ["*"]
+    }
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "USER",
+        "description": "Default application user role"
+      },
+      {
+        "name": "ADMIN",
+        "description": "Default application admin role"
+      }
+    ]
+  }
+}
